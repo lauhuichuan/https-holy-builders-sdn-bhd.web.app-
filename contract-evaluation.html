@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contract Evaluation — HOLY BUILDERS SDN BHD</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #060d15;
+      --bg-secondary: #0a1522;
+      --bg-card: #0f1c2e;
+      --bg-card-hover: #15273d;
+      --gold: #c8962e;
+      --gold-light: #dba53a;
+      --gold-dim: #9a7525;
+      --gold-glow: rgba(200,150,46,0.10);
+      --text-primary: #e2e6ec;
+      --text-secondary: #94a0b5;
+      --text-muted: #5c6a82;
+      --border: #1a2b42;
+      --border-light: #233653;
+      --success: #3cb878;
+      --danger: #e05555;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.3px;
+    }
+    .logo small {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      display: block;
+      letter-spacing: 0.3px;
+    }
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      transition: all 0.2s;
+    }
+    .card:hover { background: var(--bg-card-hover); border-color: var(--border-light); }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .card p, .card li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .card .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin-top: 8px;
+    }
+    .label-green { background: rgba(60,184,120,0.12); color: var(--success); border: 1px solid rgba(60,184,120,0.25); }
+    .label-gold { background: var(--gold-glow); color: var(--gold-light); border: 1px solid var(--gold-dim); }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-secondary);
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    td { color: var(--text-secondary); }
+    tr:hover td { background: var(--bg-card-hover); }
+
+    /* Verification */
+    .verify-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+    }
+    .verify-box .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 8px;
+    }
+    .verify-box .status-icon {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(60,184,120,0.4);
+    }
+    .verify-box p { color: var(--text-secondary); font-size: 13px; }
+    .verify-box .reg {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 16px;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-dim);
+      border-radius: 100px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: monospace;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* Print */
+    @media print {
+      body { background: white; color: black; }
+      header { position: static; }
+      .card, .verify-box { background: #f5f5f5; border-color: #ddd; }
+      th { background: #eee; }
+      td, th { color: black; }
+      h2, .logo { color: #8a6a1e; }
+      .badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      HOLY BUILDERS SDN BHD
+      <small>Contract Evaluation Portal — Client Access</small>
+    </div>
+    <span class="badge">&#x1F512; SECURE PORTAL</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Final Contract Evaluation</h1>
+    <p>Verified contractor credentials, project qualifications, and compliance status for HOLY BUILDERS SDN BHD — presented for client review and final contract assessment.</p>
+  </div>
+</section>
+
+<!-- 1. Company Identity -->
+<section>
+  <div class="container">
+    <h2><span class="num">1</span> Company Identity &amp; Registration</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Registration</h3>
+        <p><strong>Company:</strong> HOLY BUILDERS SDN BHD</p>
+        <p><strong>Co. No.:</strong> 200901014093 (857160-P)</p>
+        <p><strong>Incorporated:</strong> 15 May 2009 — 17+ years</p>
+        <p><strong>Location:</strong> Bintulu, Sarawak (Warehouse: Jepak Industrial Estate)</p>
+        <p><strong>100% Sarawak-based</strong></p>
+      </div>
+      <div class="card">
+        <h3>Director Qualifications</h3>
+        <p>&#x2022; CIOB (Chartered Institute of Building, UK)</p>
+        <p>&#x2022; ABE (Association of Building Engineers, UK)</p>
+        <p>&#x2022; Professional construction management credentials</p>
+        <span class="label label-gold">Chartered Professionals</span>
+      </div>
+      <div class="card">
+        <h3>Banking &amp; Insurance</h3>
+        <p>Corporate accounts with major Malaysian banks</p>
+        <p>Performance bonds, tender bonds, and insurance coverage available on request</p>
+        <span class="label label-green">Financially Sound</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Certifications & Licensing -->
+<section>
+  <div class="container">
+    <h2><span class="num">2</span> Certifications &amp; Licensing</h2>
+    <table>
+      <thead>
+        <tr><th>Certification</th><th>Grade / Class</th><th>Scope</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>UPK (Pusat Khidmat Kontraktor)</td><td>Class B / C</td><td>Major government works</td><td>&#x2705; Active</td></tr>
+        <tr><td>CIDB</td><td>Grade G6 (G6)</td><td>Unlimited project value</td><td>&#x2705; Active</td></tr>
+        <tr><td>MOF (Ministry of Finance)</td><td>Registered</td><td>Federal procurement approved</td><td>&#x2705; Active</td></tr>
+        <tr><td>SSM (Suruhanjaya Syarikat Malaysia)</td><td>—</td><td>Registered 2009</td><td>&#x2705; Active</td></tr>
+        <tr><td>LHDN (Tax Compliance)</td><td>—</td><td>Income tax, SST registered</td><td>&#x2705; Compliant</td></tr>
+        <tr><td>DOSH / NIOSH</td><td>HSE Compliant</td><td>Safety protocols, training</td><td>&#x2705; Active</td></tr>
+        <tr><td>KWSP / SOCSO / EIS</td><td>—</td><td>Statutory contributions</td><td>&#x2705; Compliant</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3. Track Record -->
+<section>
+  <div class="container">
+    <h2><span class="num">3</span> Project Track Record</h2>
+    <p style="color:var(--text-secondary); margin-bottom:16px; font-size:14px;"><strong>54+ projects delivered</strong> across palm oil mills, industrial plants, government infrastructure, and commercial buildings in Sarawak.</p>
+    <table>
+      <thead>
+        <tr><th>Project Type</th><th>Client</th><th>Value (RM)</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>BDA Slaughterhouse &amp; Abattoir Upgrading</td><td>Bintulu Dev. Authority</td><td>1.26M</td><td>&#x2705; CPC May 2026</td></tr>
+        <tr><td>Staff Quarters — Mutiara Estate (IBS)</td><td>Tradewinds Plantation</td><td>488K</td><td>&#x1F4C5; In Progress</td></tr>
+        <tr><td>Sandblasting &amp; Steam Coil — Trusan POM</td><td>Tradewinds Plantation</td><td>375K</td><td>&#x2705; Completed 2025</td></tr>
+        <tr><td>Workers Quarters (IBS) — Sahua &amp; Derawan</td><td>Sime Darby Plantation</td><td>2.13M</td><td>&#x2705; Completed 2024</td></tr>
+        <tr><td>Drainage &amp; Recreation — Tg. Batu Beach</td><td>BDA</td><td>746K-1.26M</td><td>&#x2705; Multi-Year</td></tr>
+        <tr><td>Chain Link Fencing &amp; Water Supply</td><td>Tradewinds Plantation</td><td>98K</td><td>&#x2705; Completed 2025</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. Contract Capabilities -->
+<section>
+  <div class="container">
+    <h2><span class="num">4</span> Contract Capabilities</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Civil &amp; Structural</h3>
+        <p>RC foundations, steel structures, earthworks, roads, drainage, retaining walls, pile caps, raft foundations, culverts</p>
+        <span class="label label-green">CIDB G6 Certified</span>
+      </div>
+      <div class="card">
+        <h3>Mechanical (M)</h3>
+        <p>Palm oil mill process equipment: FFB receiving, sterilisation, threshing, pressing, clarification, boiler/turbine — specialist in POM</p>
+        <span class="label label-gold">Mill Specialist</span>
+      </div>
+      <div class="card">
+        <h3>Electrical (E)</h3>
+        <p>LV/MV power distribution, MCC, SCADA/PLC automation, lightning protection &amp; earthing — in-house team</p>
+        <span class="label label-green">In-House Team</span>
+      </div>
+      <div class="card">
+        <h3>Mill Equipment Supply</h3>
+        <p>Thresher drums, press screws, steriliser components, bearings — OEM quality; retrofit &amp; capacity upgrades</p>
+        <span class="label label-gold">OEM Quality</span>
+      </div>
+      <div class="card">
+        <h3>Fabrication &amp; Maintenance</h3>
+        <p>Heavy steel fabrication, pressure vessels, storage tanks, shutdown support, welding &amp; structural repair</p>
+        <span class="label label-green">On-Site Support</span>
+      </div>
+      <div class="card">
+        <h3>Supported Contracts</h3>
+        <p>PAM 2006/2018, JKR Sarawak 2016, CIDB Standard, IEM Conditions, FIDIC Red/Yellow, AIAC Arbitration</p>
+        <span class="label label-gold">All Frameworks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Contract Evaluation Verification -->
+<section>
+  <div class="container">
+    <h2><span class="num">5</span> Contract Evaluation Summary</h2>
+    <div class="verify-box">
+      <div class="status">
+        <span class="status-icon"></span>
+        VERIFIED CONTRACTOR — READY FOR AWARD
+      </div>
+      <p>HOLY BUILDERS SDN BHD has been evaluated against all criteria and is confirmed as a qualified, compliant, and financially sound contractor for the scope of works under evaluation.</p>
+      <div class="reg">Ref: HBSB-CE-2026 / Co. 200901014093 / CIDB G6 / UPK B/C</div>
+    </div>
+    <div style="margin-top:24px; display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px;">
+      <div class="card" style="text-align:center;">
+        <p style="font-size:28px; font-weight:700; color:var(--success);">17+</p>
+        <p style="color:var(--text-secondary); font-size:13px;">Years Operating</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <p style="font-size:28px; font-weight:700; color:var(--gold);">54+</p>
+        <p style="color:var(--text-secondary); font-size:13px;">Projects Delivered</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <p style="font-size:28px; font-weight:700; color:var(--success);">G6</p>
+        <p style="color:var(--text-secondary); font-size:13px;">CIDB Grade (Unlimited)</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <p style="font-size:28px; font-weight:700; color:var(--gold);">B/C</p>
+        <p style="color:var(--text-secondary); font-size:13px;">UPK Class</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>HOLY BUILDERS SDN BHD</strong> (200901014093 · 857160-P)</p>
+    <p>Bintulu, Sarawak, Malaysia</p>
+    <p style="margin-top:4px;">
+      <a href="https://holy-builders-sdn-bhd.web.app/" target="_blank">&#x2192; Main Website</a> &nbsp;|&nbsp;
+      <a href="#" onclick="window.print(); return false;">&#x1F5A8; Print / Save PDF</a>
+    </p>
+    <p style="margin-top:12px; font-size:11px;">This evaluation is generated from the HBSB AI Construction Ecosystem. For verification, contact the HBSB precontract-pro agent.</p>
+  </div>
+</footer>
+
+</body>
+</html>

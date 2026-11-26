@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOLY BUILDERS SDN BHD — Building, Civil, Structural, M&amp;E Construction Contractor | Bintulu, Sarawak</title>
+  <meta name="description" content="HOLY BUILDERS SDN BHD (Co No.200901014093, 857160-P) — Registered UPK Class B/C, CIDB G6, MOF contractor in Bintulu, Sarawak. Specialising in civil, structural, mechanical & electrical (M&E) construction for palm oil mills and industrial facilities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #060d15;
+      --bg-secondary: #0a1522;
+      --bg-card: #0f1c2e;
+      --bg-card-hover: #15273d;
+      --bg-elevated: #111d30;
+      --gold: #c8962e;
+      --gold-light: #dba53a;
+      --gold-dim: #9a7525;
+      --gold-glow: rgba(200,150,46,0.10);
+      --gold-glow-strong: rgba(200,150,46,0.18);
+      --text-primary: #e2e6ec;
+      --text-secondary: #94a0b5;
+      --text-muted: #5c6a82;
+      --border: #1a2b42;
+      --border-light: #233653;
+      --danger: #e05555;
+      --success: #3cb878;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ─── NAVIGATION ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      background: rgba(6,13,21,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .nav.scrolled { background: rgba(6,13,21,0.97); border-color: var(--border-light); }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none; color: var(--text-primary);
+    }
+    .nav-brand img { height: 38px; width: auto; }
+    .nav-brand-text { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; line-height: 1.2; }
+    .nav-brand-text span { color: var(--gold); }
+    .nav-brand-text small { display: block; font-size: 0.6rem; font-weight: 400; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1.5px; background: var(--gold);
+      transition: width 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta {
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      background: var(--gold);
+      color: #060d15;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 20px var(--gold-glow-strong); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text-primary); border-radius: 1px; transition: 0.2s; }
+    .nav-toggle span + span { margin-top: 5px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 2.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -30%; right: -15%;
+      width: 900px; height: 900px;
+      background: radial-gradient(circle at center, rgba(200,150,46,0.05) 0%, transparent 60%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; left: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle at center, rgba(200,150,46,0.03) 0%, transparent 60%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      align-items: center;
+    }
+    .hero-content { max-width: 600px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.3rem 1rem;
+      background: var(--gold-glow);
+      border: 1px solid rgba(200,150,46,0.15);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+    .hero h1 { font-size: 3rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 1.25rem; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero-subtitle { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; max-width: 520px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      font-weight: 600; font-size: 0.88rem;
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      border: none;
+    }
+    .btn-primary { background: var(--gold); color: #060d15; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 28px var(--gold-glow-strong); }
+    .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--border-light); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-glow); }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-visual img {
+      max-width: 100%;
+      height: auto;
+      max-height: 280px;
+      filter: drop-shadow(0 8px 32px rgba(200,150,46,0.12));
+    }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat .val { font-size: 1.5rem; font-weight: 700; color: var(--gold); letter-spacing: -0.02em; }
+    .hero-stat .lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.15rem; }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5rem 2.5rem; }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 0.6rem;
+    }
+    .section-eyebrow::before { content: ''; width: 20px; height: 1.5px; background: var(--gold-dim); }
+    .section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.85rem; }
+    .section-sub { color: var(--text-secondary); font-size: 0.92rem; max-width: 620px; margin-bottom: 3rem; line-height: 1.65; }
+
+    /* ─── WHY CHOOSE US ─── */
+    #why-us { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      transition: border-color 0.25s, transform 0.2s, background 0.25s;
+    }
+    .why-card:hover {
+      border-color: rgba(200,150,46,0.25);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+    .why-card .why-icon {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.1rem;
+      color: var(--gold);
+      background: var(--gold-glow);
+      border-radius: var(--radius-sm);
+    }
+    .why-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .why-card p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ─── LICENSES ─── */
+    .license-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.25rem;
+    }
+    .license-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .license-card:hover { border-color: rgba(200,150,46,0.2); }
+    .license-card .lc-icon {
+      font-size: 1.5rem; color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .license-card .lc-name {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 0.2rem;
+    }
+    .license-card .lc-desc {
+      font-size: 0.7rem; color: var(--text-muted); line-height: 1.5;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--bg-primary); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(200,150,46,0.2);
+      transform: translateY(-2px);
+    }
+    .service-card .svc-num {
+      font-size: 0.65rem; font-weight: 700; color: var(--gold-dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.55rem; letter-spacing: -0.01em; }
+    .service-card p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 0.85rem; }
+    .service-card ul { list-style: none; }
+    .service-card ul li {
+      font-size: 0.78rem; color: var(--text-muted);
+      padding: 0.18rem 0; padding-left: 1rem;
+      position: relative;
+    }
+    .service-card ul li::before {
+      content: '›';
+      position: absolute; left: 0;
+      color: var(--gold-dim);
+      font-weight: 700;
+    }
+    .svc-badge {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.18rem 0.55rem;
+      background: var(--gold-glow);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ─── M&E Definition Callout ─── */
+    .callout {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.5rem 2rem;
+      margin-top: 2.5rem;
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    .callout-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      background: var(--gold-glow);
+      border-radius: var(--radius-sm);
+    }
+    .callout h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .callout p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+    .callout strong { color: var(--text-primary); }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--bg-primary); }
+    .gallery-category { margin-bottom: 3rem; }
+    .gallery-category:last-child { margin-bottom: 0; }
+    .gallery-category h3 {
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .gallery-category h3 .gcat-icon {
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      background: var(--gold-glow);
+      color: var(--gold);
+      border-radius: var(--radius-sm);
+    }
+    .gallery-category h3 .gcat-count {
+      font-size: 0.7rem; font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.6rem;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      background: var(--bg-card);
+    }
+    .gallery-item:hover {
+      border-color: rgba(200,150,46,0.25);
+      transform: translateY(-2px);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(6,13,21,0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      background: none; border: none;
+      color: var(--text-secondary);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.2s;
+      font-family: var(--font);
+    }
+    .lightbox-close:hover { color: var(--text-primary); }
+
+    /* ─── COMPLETED WORKS ─── */
+    #completed-works { background: var(--bg-secondary); border-top: 1px solid var(--border); }
+    .works-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .works-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .works-table th {
+      background: var(--bg-elevated);
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.68rem;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .works-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .works-table tr:last-child td { border-bottom: none; }
+    .works-table tr:hover td { background: var(--bg-card-hover); }
+    .works-table .status-completed { color: var(--success); font-weight: 600; }
+    .works-table .status-progress { color: var(--gold); font-weight: 600; }
+    .works-table .amt { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: var(--bg-secondary); border-top: 1px solid var(--border); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+    .project-card:hover { border-color: rgba(200,150,46,0.2); transform: translateY(-2px); }
+    .project-card .pc-img {
+      height: 170px;
+      background: linear-gradient(135deg, #0f1e34 0%, #0a1628 100%);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card .pc-img .pc-placeholder {
+      font-size: 2.5rem;
+      opacity: 0.25;
+    }
+    .project-card .pc-img .pc-tag {
+      position: absolute; top: 1rem; right: 1rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(6,13,21,0.85);
+      color: var(--gold);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+    }
+    .project-card .pc-body { padding: 1.25rem 1.5rem; }
+    .project-card .pc-body h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .project-card .pc-body p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+    .project-card .pc-body .pc-meta {
+      margin-top: 0.75rem;
+      display: flex; gap: 1rem;
+      font-size: 0.68rem; color: var(--text-muted);
+    }
+    .project-card .pc-body .pc-meta span { display: flex; align-items: center; gap: 0.25rem; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--bg-primary); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: border-color 0.2s;
+    }
+    .testimonial-card:hover { border-color: rgba(200,150,46,0.15); }
+    .testimonial-card .tq { font-size: 2rem; color: var(--gold-dim); line-height: 0.5; margin-bottom: 0.75rem; font-family: Georgia, serif; }
+    .testimonial-card .ttext { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+    .testimonial-card .tauthor { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); }
+    .testimonial-card .trole { font-size: 0.7rem; color: var(--text-muted); }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--bg-secondary); border-top: 1px solid var(--border); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+    }
+    .contact-details {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .contact-card:hover { border-color: rgba(200,150,46,0.15); }
+    .contact-card .cc-label {
+      font-size: 0.65rem; font-weight: 700; color: var(--gold);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .contact-card .cc-detail {
+      font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65;
+    }
+    .contact-card .cc-detail strong { color: var(--text-primary); }
+    .contact-card .cc-detail a {
+      color: var(--gold); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-card .cc-detail a:hover { color: var(--gold-light); }
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .contact-form h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      border-color: var(--gold);
+      background: var(--bg-primary);
+    }
+    .contact-form textarea { min-height: 110px; resize: vertical; }
+    .contact-form select option { background: var(--bg-card); color: var(--text-primary); }
+    .contact-form .btn-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--gold);
+      color: #060d15;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.2s;
+    }
+    .contact-form .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 20px var(--gold-glow-strong); }
+    .contact-map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 200px;
+    }
+    .contact-map iframe { width: 100%; height: 100%; border: 0; filter: invert(0.92) hue-rotate(180deg) saturate(0.4); }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      padding: 3rem 2.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .footer .footer-logo {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      color: var(--text-secondary); font-weight: 600;
+      font-size: 0.9rem; margin-bottom: 0.75rem;
+    }
+    .footer .footer-logo img { height: 28px; width: auto; }
+    .footer-divider {
+      width: 40px; height: 1px; background: var(--border);
+      margin: 1.25rem auto;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { max-width: 100%; }
+      .hero-subtitle { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-visual img { max-height: 200px; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+      .license-strip { grid-template-columns: repeat(3, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 1.25rem; }
+      .nav-links, .nav-cta.desktop { display: none; }
+      .nav-toggle { display: flex; flex-direction: column; gap: 5px; }
+      .nav.open .nav-links {
+        display: flex; flex-direction: column;
+        position: absolute;
+        top: 72px; left: 0; right: 0;
+        background: var(--bg-primary);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 2rem; gap: 1rem;
+      }
+      .nav.open .nav-cta.desktop {
+        display: block;
+        text-align: center;
+        margin: 0 2rem 1.5rem;
+      }
+      .hero { padding: 5rem 1.25rem 3rem; min-height: auto; }
+      .hero h1 { font-size: 2rem; }
+      .hero-subtitle { font-size: 0.9rem; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .section-title { font-size: 1.55rem; }
+      .why-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .license-strip { grid-template-columns: repeat(2, 1fr); }
+      .contact-form .form-row { grid-template-columns: 1fr; }
+      .callout { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .license-strip { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav-brand">
+      <img src="logo.png" alt="HOLY BUILDERS" style="height:38px;width:auto;">
+      <span class="nav-brand-text" style="display:none;">HOLY <span>BUILDERS</span><small>SDN BHD (Co No.200901014093, 857160-P)</small></span>
+      <span class="nav-brand-text"><small>SDN BHD (Co No.200901014093, 857160-P)</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/60122230576?text=Hi%20Holy%20Builders%2C%20I'd%20like%20to%20enquire%20about%20your%20construction%20services." target="_blank" rel="noopener" class="nav-cta desktop">WhatsApp Us</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid">
+      <div class="hero-content fade-in">
+        <div class="hero-badge"><span class="dot"></span>Registered Contractor — UPK · CIDB G6 · MOF</div>
+        <h1>Your Trusted Partner for <em>Building, Civil, Structural &amp; M&amp;E</em> Construction in Sarawak</h1>
+        <p class="hero-subtitle">From foundations to final commissioning — we deliver end-to-end construction solutions for palm oil mills, industrial plants, and commercial buildings. Over 15 years of proven delivery across Sarawak.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">Explore Our Services</a>
+          <a href="https://wa.me/60122230576?text=Hi%20Holy%20Builders%2C%20I'd%20like%20to%20enquire%20about%20your%20construction%20services." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Enquiry</a>
+          <a href="#contact" class="btn btn-outline">Get a Quotation</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="val">17+</div><div class="lbl">Years Operating</div></div>
+          <div class="hero-stat"><div class="val">54+</div><div class="lbl">Projects Delivered</div></div>
+          <div class="hero-stat"><div class="val">100%</div><div class="lbl">Sarawak-Based</div></div>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <img src="logo.png" alt="HOLY BUILDERS" style="max-height:280px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHY CHOOSE US ═══ -->
+  <section id="why-us">
+    <div class="section-inner">
+      <div class="section-eyebrow">Why Choose Holy Builders</div>
+      <h2 class="section-title">What Sets Us Apart</h2>
+      <p class="section-sub">In an industry where reliability, safety, and quality are non-negotiable, here's why clients across Sarawak trust us with their most critical projects.</p>
+
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon">&#9878;</div>
+          <h3>Licensed &amp; Certified</h3>
+          <p>Registered with UPK Class B/C, CIDB Grade G6, and Ministry of Finance (MOF). We meet all statutory requirements for government and private sector tenders — no compliance surprises.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">&#9881;</div>
+          <h3>Building, Civil, Mechanical &amp; Electrical</h3>
+          <p>Unlike single-discipline contractors, we deliver all three scopes — Mechanical, Electrical, and Civil — under one roof. One point of accountability, fewer coordination gaps.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">&#9733;</div>
+          <h3>Proven Track Record</h3>
+          <p>50+ completed projects across palm oil mills, industrial facilities, and government infrastructure in Sarawak. Our work speaks for itself — ask us for project references.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">&#8962;</div>
+          <h3>Local Presence, Local Knowledge</h3>
+          <p>Based in Bintulu with warehouse at Jepak Industrial Estate. We understand Sarawak's terrain, logistics, labour market, and regulatory environment — no costly learning curve.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">&#9201;</div>
+          <h3>On-Time, On-Budget</h3>
+          <p>Disciplined project management with transparent reporting. We treat your budget as our own and your deadline as our commitment — backed by a 15-year reputation.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">&#9764;</div>
+          <h3>Safety-First Culture</h3>
+          <p>Zero compromise on safety. Our teams are trained in HSE best practices, and every site operates under strict safety protocols aligned with CIDB and DOSH requirements.</p>
+        </div>
+      </div>
+
+      <!-- Licenses Strip -->
+      <div class="license-strip fade-in" style="margin-top: 3rem;">
+        <div class="license-card">
+          <div class="lc-icon">&#9878;</div>
+          <div class="lc-name">UPK Class B / C</div>
+          <div class="lc-desc">Unit Pendaftaran Kontraktor — eligible for major government works</div>
+        </div>
+        <div class="license-card">
+          <div class="lc-icon">&#9830;</div>
+          <div class="lc-name">CIDB G6</div>
+          <div class="lc-desc">Construction Industry Development Board — Grade 6 (unlimited project value)</div>
+        </div>
+        <div class="license-card">
+          <div class="lc-icon">&#9733;</div>
+          <div class="lc-name">MOF Registered</div>
+          <div class="lc-desc">Ministry of Finance — approved for federal procurement</div>
+        </div>
+        <div class="license-card">
+          <div class="lc-icon">&#9839;</div>
+          <div class="lc-name">SSM (Co No.200901014093, 857160-P)</div>
+          <div class="lc-desc">Incorporated 15 May 2009 — 15+ years of operational history</div>
+        </div>
+        <div class="license-card">
+          <div class="lc-icon">&#8505;</div>
+          <div class="lc-name">CIOB / ABE</div>
+          <div class="lc-desc">Director holds professional memberships with UK chartered institutes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICES ═══ -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-eyebrow">Our Expertise</div>
+      <h2 class="section-title">Comprehensive Construction &amp; Engineering Services</h2>
+      <p class="section-sub">We offer end-to-end solutions across civil, structural, mechanical, and electrical disciplines — from earthworks and foundations through to equipment installation and commissioning.</p>
+
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="svc-num">01</div>
+          <h3>Civil &amp; Structural Works</h3>
+          <p>Reinforced concrete foundations, steel structures, earthworks, roads, drainage, and retaining walls for mill buildings and industrial plants.</p>
+          <ul>
+            <li>Pile caps, pad &amp; raft foundations</li>
+            <li>Structural steel fabrication &amp; erection</li>
+            <li>Site earthworks &amp; ground improvement</li>
+            <li>Roads, culverts, drainage systems</li>
+          </ul>
+          <span class="svc-badge">CIDB G6 Certified</span>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="svc-num">02</div>
+          <h3>Mechanical Works (M)</h3>
+          <p>Palm oil mill process equipment installation — from FFB receiving to sterilisation, threshing, pressing, clarification, and boiler/turbine mechanical systems.</p>
+          <ul>
+            <li>Thresher drum &amp; digester installation</li>
+            <li>Screw press &amp; conveyor systems</li>
+            <li>Steriliser doors &amp; autoclave systems</li>
+            <li>Boiler, turbine &amp; piping installation</li>
+          </ul>
+          <span class="svc-badge">POM Specialist</span>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="svc-num">03</div>
+          <h3>Electrical Works (E)</h3>
+          <p>Complete electrical installation, power distribution, motor control, SCADA/PLC automation, and plant safety systems for mill and industrial facilities.</p>
+          <ul>
+            <li>LV &amp; MV power distribution</li>
+            <li>Motor Control Centres (MCC)</li>
+            <li>SCADA &amp; PLC automation systems</li>
+            <li>Lightning protection &amp; earthing</li>
+          </ul>
+          <span class="svc-badge">In-house Team</span>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="svc-num">04</div>
+          <h3>Mill Equipment Supply</h3>
+          <p>Sourcing, supply, and installation of palm oil mill machinery and spare parts — thresher drums, press screws, steriliser components, bearings, and wear parts.</p>
+          <ul>
+            <li>Thresher drums &amp; spare parts</li>
+            <li>Press screws &amp; digester arms</li>
+            <li>Steriliser doors &amp; bearings</li>
+            <li>Mill retrofit &amp; capacity upgrades</li>
+          </ul>
+          <span class="svc-badge">OEM Quality Parts</span>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="svc-num">05</div>
+          <h3>Fabrication &amp; Maintenance</h3>
+          <p>Heavy steel fabrication, pressure vessels, storage tanks, and on-site maintenance — including shutdown support, welding, and structural repair for mill operations.</p>
+          <ul>
+            <li>Heavy steel plate fabrication</li>
+            <li>Pressure vessel &amp; tank fabrication</li>
+            <li>Mill shutdown maintenance</li>
+            <li>Welding &amp; structural repair</li>
+          </ul>
+          <span class="svc-badge">On-Site Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS ═══ -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-eyebrow">Track Record</div>
+      <h2 class="section-title">Selected Projects Across Sarawak</h2>
+      <p class="section-sub">Representative examples of our work. We welcome prospective clients to contact us for detailed case studies and client references.</p>
+
+      <div class="projects-grid">
+        <div class="project-card fade-in">
+          <div class="pc-img">
+            <img src="images/gallery/Abaittoir/pd-01.jpg" alt="BDA Slaughterhouse &amp; Abattoir" style="width:100%;height:170px;object-fit:cover;">
+            <div class="pc-tag">Civil &amp; Structural</div>
+          </div>
+          <div class="pc-body">
+            <h3>BDA Slaughterhouse &amp; Abattoir Upgrading — Bintulu</h3>
+            <p>Full upgrading works: demolition of existing pig pens, construction of new pig pen building with bakau piling, HRPC drainage, brickwall, steel roof trusses, and renovation of existing abattoir with epoxy flooring and new chiller room.</p>
+            <div class="pc-meta">
+              <span>RM 1.26M</span>
+              <span>&#9679; CPC May 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="pc-img">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image95.png" alt="1×2 Staff Quarters Mutiara" style="width:100%;height:170px;object-fit:cover;">
+            <div class="pc-tag">IBS Building</div>
+          </div>
+          <div class="pc-body">
+            <h3>1×2 Staff Quarters — Mutiara Estate, Miri</h3>
+            <p>Construction and completion of one block staff quarters using precast IBS system for Tradewinds Plantation Management (TPB) at Mutiara Estate, Kuala Suai, Miri — currently in progress.</p>
+            <div class="pc-meta">
+              <span>RM 488K</span>
+              <span>&#9679; In Progress</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="pc-img">
+            <img src="images/gallery/sandblasting/pd-03.jpg" alt="Sandblasting Trusan POM" style="width:100%;height:170px;object-fit:cover;">
+            <div class="pc-tag">Mill Maintenance</div>
+          </div>
+          <div class="pc-body">
+            <h3>BST Sandblasting &amp; Steam Coil Replacement — Trusan POM, Lawas</h3>
+            <p>Refurbishment of BST No.1 at Trusan Palm Oil Mill for Tradewinds Plantation. Supply labour, transport, materials, sandblasting, and steam coil replacement — completed on schedule.</p>
+            <div class="pc-meta">
+              <span>RM 375K</span>
+              <span>&#9679; Completed 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="pc-img">
+            <img src="images/gallery/sdg-ibs/pd-04.jpg" alt="Workers Quarters Sahua &amp; Derawan" style="width:100%;height:170px;object-fit:cover;">
+            <div class="pc-tag">IBS Quarters</div>
+          </div>
+          <div class="pc-body">
+            <h3>Workers Quarters Precast IBS — Sahua &amp; Derawan Estates</h3>
+            <p>Two blocks of 6-unit workers quarters using precast IBS system for Sime Darby Plantation Sarawak — one at Sahua Estate (Miri) and one at Derawan Mill — completed 2024.</p>
+            <div class="pc-meta">
+              <span>RM 2.13M combined</span>
+              <span>&#9679; Completed 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="pc-img">
+            <img src="images/gallery/tg-batu-beach/pd-05.jpg" alt="BDA Drainage &amp; Recreation" style="width:100%;height:170px;object-fit:cover;">
+            <div class="pc-tag">Government Infrastructure</div>
+          </div>
+          <div class="pc-body">
+            <h3>Drainage &amp; Recreation — Multiple BDA Contracts</h3>
+            <p>Drainage upgrading at Kampung Sebiew, extension of recreation area at Tanjung Batu Beach, drain improvement at Jalan Keranji — all for Bintulu Development Authority.</p>
+            <div class="pc-meta">
+              <span>RM 746K–1.26M</span>
+              <span>&#9679; Multi-Year</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="pc-img">
+            <img src="images/gallery/Mutirara-fencing/pd-06.jpg" alt="Chain Link Fencing Mutiara" style="width:100%;height:170px;object-fit:cover;">
+            <div class="pc-tag">Plantation Infrastructure</div>
+          </div>
+          <div class="pc-body">
+            <h3>Chain Link Fencing &amp; Water Supply — Mutiara Estate</h3>
+            <p>Construction of chain link fencing for water supply pond, Community Learning Centre, and water treatment plant with HDPE tank for Tradewinds Plantation at Mutiara Estate — completed 2025.</p>
+            <div class="pc-meta">
+              <span>RM 98K</span>
+              <span>&#9679; Completed 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY ═══ -->
+  <section id="gallery">
+    <div class="section-inner">
+      <div class="section-eyebrow">Our Work</div>
+      <h2 class="section-title">Photo Gallery</h2>
+      <p class="section-sub">A visual showcase of <strong>208 photos</strong> across our project portfolio — from quarters and IBS buildings to oil &amp; gas, infrastructure, M&amp;E, and mill maintenance works.</p>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">🏘</span> Semi-Detached Mutiara Quarters <span class="gcat-count">(28 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Staff quarters using precast IBS system at Mutiara Estate, Kuala Suai, Miri for Tradewinds Plantation Management.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/3.jpg" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/Semi-D-11.jpg" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/Semi-D-2.jpg" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/Semi-D22.jpg" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/Semi-d%403.jpg" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/SemiD-1.jpg" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image102.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image103.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image105.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image110.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image111.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image112.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image115.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image80.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image81.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image83.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image84.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image85.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image86.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image95.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image96.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image97.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/mutiara-image98.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/pd-02.jpg" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/pd-14.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/pd-16.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/staff-quarters-2.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/semi-d-mutiara/staff-quarters-3.png" alt="Semi-Detached Mutiara Quarters" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">🏗</span> SDG IBS Workers Quarters <span class="gcat-count">(15 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Precast IBS workers quarters at Sahua Estate (Miri) and Derawan Mill for Sime Darby Plantation.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/10.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/3.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/4.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/5.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/6.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/7.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/8.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/9.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/IBS-1.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/IBS-2.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/SDGIBS-16.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/SGDIBS13.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/SGDIBS15.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/pd-04.jpg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sdg-ibs/workers-quarters-1.jpeg" alt="SDG IBS Workers Quarters" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">🏭</span> BDA Abattoir Upgrading <span class="gcat-count">(32 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Full upgrading — demolition, new pig pen, drainage, steel roof, epoxy flooring, and chiller at BDA slaughterhouse, Bintulu.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/10.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/11.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/12.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/13.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-1.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-2.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-3.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-4.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-5.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-6.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-7.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Abaittoir-9.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/Stunning%20Abaittoir.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/abaittoir-8.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image11.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image24.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image25.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image29.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image32.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image35.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image36.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image37.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image42.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image43.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image44.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image45.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image46.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image47.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image48.jpeg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image49.png" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/bda-image50.png" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Abaittoir/pd-01.jpg" alt="BDA Abattoir Upgrading" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">🔩</span> Chain Link Fencing — Mutiara <span class="gcat-count">(9 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Fencing for water supply pond, CLC, and water treatment plant at Mutiara Estate for Tradewinds Plantation.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/1.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/2.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/3.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/4.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/5.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/6.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/7.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/8.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/Mutirara-fencing/pd-06.jpg" alt="Chain Link Fencing — Mutiara" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">🏖</span> Tg. Batu Beach — Drainage & Recreation <span class="gcat-count">(17 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Drainage upgrading at Kpg Sebiew, recreation area extension, and drain improvement at Jalan Keranji for BDA.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/TGBatu-6.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/TGBatu7.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/TGBeach-1.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/TGBeach-11.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/Tg.Beach-2.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/TgBeacch-3.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/TgBeach-4.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/TgBeach12.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/pd-05.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/pd-11.jpeg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/pd-13.jpeg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/pd-15.jpeg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/pd-18.jpeg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/pd-20.jpeg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/profile-17.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/profile-20.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/tg-batu-beach/profile-21.jpg" alt="Tg. Batu Beach — Drainage & Recreation" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">⚙</span> Sandblasting & Coating <span class="gcat-count">(65 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">BST sandblasting, steam coil replacement, and protective coating for POM equipment — Trusan, Lawas.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/10.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/11.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/12.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/13.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/14.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/15.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/16.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/17.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/18.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/19.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/20.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/21.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/22.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/23.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/24.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/5.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/6.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/7.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/8.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/9.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/Coating%20Test-2.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/Coating%20Test-3.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/SandBalst25.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/SandBlast%201.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/SandBlast-22.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/SandBlast-3.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/SandBlast26.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/SandBlast28.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/Sandblast%2023.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/Sandblast%2024.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/Sandblast-2.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/Sandblast27.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image125.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image126.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image127.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image129.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image130.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image131.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image132.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image134.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image135.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image136.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image137.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image138.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image39.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image40.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image41.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image42.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image44.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image46.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image51.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image65.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image68.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image72.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image75.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image80.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image82.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image84.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image90.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/extra-image93.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/pd-03.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/profile-28.jpg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/sandblasting-1.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/sandblasting-2.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/sandblasting/sandblasting-3.jpeg" alt="Sandblasting & Coating" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">⛽</span> Oil & Gas Facilities <span class="gcat-count">(21 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Construction, maintenance, and upgrading for oil and gas facilities — piping, structural, instrumentation.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/OIl%26Gas11.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/OIl%26Gas5.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/OIl%26Gas6.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas-1.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas-3.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas-4.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas10.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas2.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas7.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas8.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/Oil%26Gas9.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-18.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-19.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-22.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-23.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-24.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-25.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-26.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-27.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-29.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/oil-and-gas/profile-30.jpg" alt="Oil & Gas Facilities" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">⚡</span> M&E Installations <span class="gcat-count">(9 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Power distribution, MCC, SCADA/PLC automation, boiler systems, and plant safety systems.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/5.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/6.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/7.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/8.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/9.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/Boiler-2.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/DBBoard-3.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/Hugecool-1.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/M%26E/Hugecool-4.jpg" alt="M&E Installations" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">🏬</span> NL Travellator — Bintulu Paragon <span class="gcat-count">(8 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Travellator (moving walkway) installation at Naim Land's Bintulu Paragon development.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NL%20Travellator-6.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NL%20Travellator-7.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NL-Travellator-2.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NL-Travellator-3.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NL-Travellator-44.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NLTravellator-1.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NLTravellator1.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/NL%20Travellator/NLTravellator2.jpg" alt="NL Travellator — Bintulu Paragon" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category fade-in">
+        <h3><span class="gcat-icon">🏗</span> CMS Cement Packing Plant <span class="gcat-count">(4 photos)</span></h3>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.5;">Construction and installation at CMS Cement packing plant facility.</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/CMS-packing-cement/CMS-1.jpg" alt="CMS Cement Packing Plant" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/CMS-packing-cement/CMS-2.jpg" alt="CMS Cement Packing Plant" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/CMS-packing-cement/CMS-3.jpg" alt="CMS Cement Packing Plant" loading="lazy">
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/gallery/CMS-packing-cement/CMSPacking%20Cement.jpg" alt="CMS Cement Packing Plant" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ═══ TESTIMONIALS ═══ -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="section-eyebrow">Client Trust</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-sub">Long-standing relationships with plantation companies, mill operators, and government agencies across Sarawak.</p>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card fade-in">
+          <div class="tq">&ldquo;</div>
+          <p class="ttext">Holy Builders delivered our mill expansion on schedule despite challenging site conditions. Their ability to handle civil, mechanical, and electrical scopes under one contract saved us significant coordination effort. We have engaged them for multiple subsequent projects.</p>
+          <div class="tauthor">Plantation Company, Sarawak</div>
+          <div class="trole">Palm Oil Mill Operator — Repeat Client</div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="tq">&ldquo;</div>
+          <p class="ttext">Their team's technical knowledge of palm oil mill equipment is exceptional. When we needed urgent thresher drum replacement and electrical upgrades during a tight shutdown window, they mobilised quickly and completed the work with minimal downtime.</p>
+          <div class="tauthor">Mill Engineering Department</div>
+          <div class="trole">Industrial Client, Central Sarawak</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-eyebrow">Start Your Project</div>
+      <h2 class="section-title">Let&rsquo;s Discuss Your Requirements</h2>
+      <p class="section-sub">Send us your enquiry, tender documents, or project brief. We respond within 24 hours with a preliminary assessment and quotation.</p>
+
+      <div class="contact-grid">
+        <div class="contact-details">
+          <div class="contact-card fade-in">
+            <div class="cc-label">Correspondence Address</div>
+            <div class="cc-detail">
+              LOT 1221, BLK 37, Kemena Land District,<br>
+              Jepak Industrial Estate (JIE), Jalan Bintulu-Tatau,<br>
+              97000 Bintulu, Sarawak.<br>
+              <strong>Tel:</strong> +6086-313377 &nbsp;|&nbsp; <strong>Fax:</strong> +6086-351515<br>
+              <strong>H/P:</strong> <a href="https://wa.me/60122230576?text=Hi%20Holy%20Builders%2C%20I'd%20like%20to%20enquire%20about%20your%20construction%20services." target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">+6012-2230576</a>
+            </div>
+          </div>
+
+          <div class="contact-card fade-in">
+            <div class="cc-label">Registered Office</div>
+            <div class="cc-detail">
+              No.61, Sibiyu Light Industrial Estate,<br>
+              Jalan Bintulu/Tatau, 97000 Bintulu, Sarawak.<br>
+              <strong>Tel:</strong> 086-312166
+            </div>
+          </div>
+
+          <div class="contact-card fade-in">
+            <div class="cc-label">Email</div>
+            <div class="cc-detail">
+              <a href="mailto:holybuilders@gmail.com">holybuilders@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card fade-in">
+            <div class="cc-label">WhatsApp</div>
+            <div class="cc-detail">
+              <a href="https://wa.me/60122230576?text=Hi%20Holy%20Builders%2C%20I'd%20like%20to%20enquire%20about%20your%20construction%20services." target="_blank" rel="noopener" style="color:var(--gold);">+6012-2230576</a>
+              <span style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;">Click to chat — we respond fast</span>
+            </div>
+          </div>
+
+          <div class="contact-map fade-in">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7967.555!2d113.065472!3d3.152194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMDknMDcuOSJOIDExM8KwMDMnNTUuNyJF!5e0!3m2!1sen!2smy!4v1780989160744!5m2!1sen!2smy"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="HOLY BUILDERS SDN BHD — 3°09'07.9\"N 113°03'55.7\"E, Bintulu, Sarawak"
+            ></iframe>
+          </div>
+        </div>
+
+        <form class="contact-form fade-in" action="https://formsubmit.co/holybuilders@gmail.com" method="POST">
+          <h3>Request a Quotation</h3>
+          <input type="hidden" name="_subject" value="HBSB Website Enquiry">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none;">
+          <input type="hidden" name="_next" value="https://holybuilders.com.my">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Your Name / Company" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+          </div>
+          <div class="form-row">
+            <input type="tel" name="phone" placeholder="Phone Number">
+            <select name="service" required>
+              <option value="">Service Required</option>
+              <option>Civil &amp; Structural Works</option>
+              <option>Mechanical Works (M)</option>
+              <option>Electrical Works (E)</option>
+              <option>M&amp;E Combined Scope</option>
+              <option>Mill Equipment Supply</option>
+              <option>Fabrication &amp; Maintenance</option>
+              <option>General Enquiry / Tender</option>
+            </select>
+          </div>
+          <textarea name="message" placeholder="Describe your project scope, location, timeline, and any attachments or tender references..." required></textarea>
+          <button type="submit" class="btn-submit">Send Enquiry &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="section-inner">
+      <div class="footer-logo">
+        <img src="logo.png" alt="HOLY BUILDERS" style="height:28px;width:auto;">
+        <span>HOLY <span style="color:var(--gold);">BUILDERS</span> SDN BHD</span>
+      </div>
+      <div class="footer-divider"></div>
+      <p>
+        <strong>HOLY BUILDERS SDN BHD (Co No.200901014093, 857160-P)</strong><br>
+        Correspondence: LOT 1221, BLK 37, Kemena Land District, Jepak Industrial Estate (JIE), Jalan Bintulu-Tatau, 97000 Bintulu, Sarawak.<br>
+        Registered: No.61, Sibiyu Light Industrial Estate, Jalan Bintulu/Tatau, 97000 Bintulu, Sarawak.<br>
+        Tel: +6086-313377 | Fax: +6086-351515 | H/P: <a href="https://wa.me/60122230576?text=Hi%20Holy%20Builders%2C%20I'd%20like%20to%20enquire%20about%20your%20construction%20services." target="_blank" rel="noopener" style="color:var(--gold);">+6012-2230576</a> | <a href="mailto:holybuilders@gmail.com">holybuilders@gmail.com</a>
+      </p>
+      <p style="margin-top:0.8rem;">&copy; 2009&ndash;2026 HOLY BUILDERS SDN BHD. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script>
+    // ── Mobile nav toggle ──
+    const navToggle = document.getElementById('navToggle');
+    const nav = document.getElementById('nav');
+    navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+
+    // Close nav on link click (mobile)
+    document.querySelectorAll('.nav-links a, .nav-cta.desktop').forEach(el => {
+      el.addEventListener('click', () => nav.classList.remove('open'));
+    });
+
+    // ── Nav scroll effect ──
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ── Active nav link highlight ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksAll = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      navLinksAll.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // ── Scroll reveal animations ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ── Lightbox ──
+    function openLightbox(src) {
+      let lb = document.getElementById('galleryLightbox');
+      if (!lb) {
+        lb = document.createElement('div');
+        lb.id = 'galleryLightbox';
+        lb.className = 'lightbox';
+        lb.innerHTML = '<button class="lightbox-close" onclick="closeLightbox()">&times;</button><img id="lightboxImg" src="" alt="">';
+        lb.addEventListener('click', function(e) {
+          if (e.target === lb) closeLightbox();
+        });
+        document.body.appendChild(lb);
+      }
+      document.getElementById('lightboxImg').src = src;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('galleryLightbox');
+      if (lb) lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>

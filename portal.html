@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HBSB Sub-Contractor Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #060d15;
+      --bg-secondary: #0a1522;
+      --bg-card: #0f1c2e;
+      --gold: #c8962e;
+      --gold-light: #dba53a;
+      --gold-dim: #9a7525;
+      --gold-glow: rgba(200,150,46,0.10);
+      --text-primary: #e2e6ec;
+      --text-secondary: #94a0b5;
+      --border: #1a2b42;
+      --success: #3cb878;
+      --danger: #e05555;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Login Screen */
+    #loginScreen {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px;
+      width: 380px;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #loginScreen h1 {
+      font-size: 22px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    #loginScreen p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    #loginScreen input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    #loginScreen input:focus {
+      border-color: var(--gold);
+    }
+    #loginScreen button {
+      width: 100%;
+      padding: 12px;
+      background: var(--gold);
+      border: none;
+      border-radius: 4px;
+      color: #060d15;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    #loginScreen button:hover { background: var(--gold-light); }
+    #loginError {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Portal Content */
+    #portalContent { display: none; width: 100%; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    header .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--gold); }
+    .logo small { font-size: 12px; color: var(--text-muted); display: block; }
+    .logout-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .logout-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero { padding: 40px 0; text-align: center; }
+    .hero h1 { font-size: 28px; color: var(--gold); }
+    .hero p { color: var(--text-secondary); font-size: 14px; margin-top: 8px; }
+
+    section { padding: 32px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 20px; color: var(--gold); margin-bottom: 16px; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+    }
+    .card h3 { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--text-secondary); }
+    .card a { color: var(--gold); text-decoration: none; font-size: 13px; }
+    .card a:hover { text-decoration: underline; }
+    .label { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 100px; margin-top: 6px; }
+    .label-gold { background: var(--gold-glow); color: var(--gold-light); border: 1px solid var(--gold-dim); }
+    .label-green { background: rgba(60,184,120,0.12); color: var(--success); border: 1px solid rgba(60,184,120,0.25); }
+
+    footer { padding: 24px 0; text-align: center; color: var(--text-muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="loginScreen">
+  <h1>&#x1F512; Sub-Contractor Portal</h1>
+  <p>HOLY BUILDERS SDN BHD</p>
+  <input type="password" id="passwordInput" placeholder="Enter portal password" autofocus>
+  <button onclick="checkPassword()">Access Portal</button>
+  <div id="loginError">Incorrect password. Please try again.</div>
+</div>
+
+<!-- Portal Content -->
+<div id="portalContent">
+  <header>
+    <div class="container">
+      <div class="logo">HOLY BUILDERS SDN BHD <small>Sub-Contractor Portal</small></div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <h1>Welcome, Partner</h1>
+      <p>Access your payment certificates, project status, and documents</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h2>My Projects</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>BDA Abattoir Upgrading</h3>
+          <p>Contract: BDA/CT/97/2021</p>
+          <p>Status: CPC May 2026</p>
+          <span class="label label-green">Completed</span>
+        </div>
+        <div class="card">
+          <h3>Mutiara Estate Quarters</h3>
+          <p>Contract: TPB/MUT/25207</p>
+          <p>Status: In Progress</p>
+          <span class="label label-gold">Active</span>
+        </div>
+        <div class="card">
+          <h3>Trusan POM Sandblasting</h3>
+          <p>Contract: TPB/TRU/25100</p>
+          <p>Status: Completed 2025</p>
+          <span class="label label-green">Completed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Payment Certificates</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>March 2026</h3>
+          <p>Cert No: PC-2026-003</p>
+          <p>Amount: RM xx,xxx.xx</p>
+          <p>Status: Paid</p>
+          <span class="label label-green">Paid</span>
+        </div>
+        <div class="card">
+          <h3>April 2026</h3>
+          <p>Cert No: PC-2026-004</p>
+          <p>Amount: RM xx,xxx.xx</p>
+          <p>Status: Processing</p>
+          <span class="label label-gold">Pending</span>
+        </div>
+        <div class="card">
+          <h3>Retention Release</h3>
+          <p>Project: BDA Abattoir</p>
+          <p>DLP ends: June 2027</p>
+          <span class="label label-gold">On Hold</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Documents &amp; Forms</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Sub-Contract Agreement</h3>
+          <p>Standard form under PAM/JKR/CIDB frameworks</p>
+          <a href="#">Download (PDF) &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Payment Claim Form</h3>
+          <p>Submit monthly progress claim</p>
+          <a href="#">Download (PDF) &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Variation Order Form</h3>
+          <p>Request for scope change</p>
+          <a href="#">Download (PDF) &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Site Instruction Log</h3>
+          <p>Record of all site instructions issued</p>
+          <a href="#">View &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>CIPAA Adjudication Guide</h3>
+          <p>Dispute resolution under Act 736</p>
+          <a href="#">Download (PDF) &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>HBSB SOP Manual</h3>
+          <p>Standard operating practice for all projects</p>
+          <a href="#">Download (PDF) &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>HOLY BUILDERS SDN BHD (200901014093 · 857160-P)</p>
+      <p>Bintulu, Sarawak, Malaysia</p>
+      <p style="margin-top:8px;font-size:11px;">For support, contact project QS or email hbsb@example.com</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function checkPassword() {
+    var pw = document.getElementById('passwordInput').value;
+    if (pw === 'hbsbsub2026') {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('portalContent').style.display = 'block';
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+      document.getElementById('passwordInput').value = '';
+    }
+  }
+  document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') checkPassword();
+  });
+  function logout() {
+    document.getElementById('portalContent').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('loginError').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /portal.html
+Disallow: /contract-evaluation.html
+
+Sitemap: https://holy-builders-sdn-bhd.web.app/sitemap.xml
